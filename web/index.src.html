@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Au juste besoin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2313232c' d='M11 1h3v30h-3zM18 1h3v30h-3z'/%3E%3Cpath fill='%23e2622a' d='M1 13h10v6H1zM21 13h10v6H21z'/%3E%3C/svg%3E">
+<meta name="description" content="Dimensionner un flasque de tuyauterie : un modèle appris propose la pièce la plus légère, un calcul par éléments finis la vérifie, dans le navigateur.">
+<style>
+__FONTS__
+:root{--fond:#e3e9ec;--papier:#f4f7f8;--encre:#13232c;--gris:#566771;--trait:#b9c6cc;--rouge:#c8321e;--vert:#0b7565;--ambre:#e59a1c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font:16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,.gros{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+#atelier{display:grid;grid-template-columns:minmax(0,1fr) 392px;height:max(100vh,760px);height:max(100svh,760px)}
+#scene{position:relative;overflow:hidden;background:radial-gradient(90% 80% at 45% 48%,#f3f7f8 0,#e3e9ec 60%,#d3dce0 100%)}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#scene canvas:active{cursor:grabbing}
+#titre{position:absolute;left:40px;top:34px;max-width:430px;pointer-events:none}
+#titre h1{font-size:clamp(40px,5vw,68px)}
+#titre p{margin-top:12px;color:var(--gris);max-width:27ch}
+#titre a{pointer-events:auto;color:var(--encre)}
+#mesures{position:absolute;left:40px;right:40px;bottom:30px;display:flex;gap:44px;align-items:flex-end;pointer-events:none}
+#mesures .gros{font-size:46px}
+#mesures .gros small{font-size:22px;margin-left:4px}
+#mesures span{display:block;color:var(--gris);font-size:14px;margin-bottom:4px}
+#echelle{margin-left:auto;width:190px;font-size:13px;color:var(--gris)}
+#echelle i{display:block;height:10px;border-radius:2px;margin:5px 0 3px}
+#echelle div{display:flex;justify-content:space-between}
+#panneau{background:var(--papier);border-left:1px solid var(--trait);padding:26px 26px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+#panneau h2{font-size:21px;margin-bottom:10px}
+label{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-bottom:7px}
+label output{font-weight:600}
+input[type=range]{grid-column:1/-1;appearance:none;width:100%;height:20px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--trait);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--trait);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:var(--encre)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--encre)}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px;border-radius:3px}
+.boutons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:600 15px/1.2 Archivo,sans-serif;color:var(--encre);background:none;border:1.5px solid var(--encre);border-radius:4px;padding:11px 10px;cursor:pointer}
+button:hover{background:#dfe7ea}
+button.p{background:var(--encre);color:#fff}button.p:hover{background:#26404e}
+#verdict{font-size:14.5px;min-height:4.6em}
+.jauge{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-bottom:9px}
+.jauge b{font-weight:600}.jauge .non{color:var(--rouge)}
+.jauge div{grid-column:1/-1;position:relative;height:7px;background:#dbe3e7;margin-top:3px;border-radius:1px}
+.jauge i{position:absolute;inset:0 auto 0 0;background:var(--vert);border-radius:1px}
+.jauge .non~div i{background:var(--rouge)}
+.jauge div::after{content:"";position:absolute;left:66.67%;top:-3px;bottom:-3px;width:2px;background:var(--encre)}
+#carte{display:grid;gap:2px}
+#carte button{border:0;border-radius:1px;padding:0;height:15px;min-width:0;position:relative}
+#carte button.ici{outline:2px solid var(--encre);outline-offset:1px;z-index:2}
+#carte span{font-size:11.5px;color:var(--gris);line-height:15px}
+.note{font-size:13px;color:var(--gris)}
+main{max-width:1080px;margin:0 auto;padding:96px 32px 80px}
+main section{margin-bottom:92px}
+main h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px;max-width:22ch}
+main p{max-width:66ch;margin-bottom:14px}
+.deux{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:52px;align-items:center}
+.inv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+img{display:block;width:100%;height:auto}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;margin:26px 0 14px}
+th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--trait)}
+th{font-weight:600;font-size:14px;color:var(--gris);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.nous td{font-weight:600;border-bottom:2px solid var(--encre)}
+ul{padding-left:1.1em;max-width:66ch}li{margin-bottom:8px}
+@media (max-width:900px){
+ #atelier{grid-template-columns:1fr;height:auto}#scene{height:690px}#titre{left:20px;top:22px;right:20px}#mesures{left:20px;right:20px;bottom:18px;gap:22px;flex-wrap:wrap}
+ #mesures .gros{font-size:32px}#echelle{width:100%;margin:0}#panneau{border-left:0;border-top:1px solid var(--trait);padding:24px 20px}main{padding:64px 20px}.deux,.inv{grid-template-columns:1fr;gap:28px}.inv img{order:2}#titre p{max-width:30ch}}
+</style>
+</head>
+<body>
+<div id="atelier">
+ <div id="scene">
+  <canvas aria-label="Coupe en trois dimensions du tuyau et de son flasque, colorée selon la contrainte"></canvas>
+  <div id="titre"><h1>Au juste besoin</h1><p>Ce flasque retient un tuyau sous pression. Quelle est la pièce la plus légère qui tient&nbsp;? <a href="#suite">Lire la réponse</a></p></div>
+  <div id="mesures">
+   <div><span>Masse du flasque</span><div class="gros" id="m"></div></div>
+   <div><span id="qui"></span><div class="gros" id="u"></div></div>
+   <div id="echelle">Contrainte, en part de l'admissible<i></i><div><b>0</b><b>1</b><b>2 et plus</b></div></div>
+  </div>
+ </div>
+ <div id="panneau">
+  <section><h2>Le besoin</h2><div id="besoin"></div></section>
+  <section><h2>La pièce</h2><div id="piece"></div>
+   <div class="boutons"><button id="main">À la main</button><button id="ia" class="p">Au juste besoin</button></div></section>
+  <p id="verdict" aria-live="polite"></p>
+  <section><h2>Tient-elle&nbsp;?</h2><div id="jauges"></div><p class="note">Limites&nbsp;: 1 fois la contrainte admissible en cisaillement, 1,5 pour la flexion du flasque et la membrane du tuyau, 3 pour la flexion du tuyau, qui reste locale.</p></section>
+  <section><h2 id="titrecarte"></h2><div id="carte"></div><p class="note" style="margin-top:8px">Une ligne par cordon de soudure, une colonne par tôle. Vert&nbsp;: tient, selon le modèle. Clique pour essayer.</p></section>
+ </div>
+</div>
+<main id="suite">
+ <section class="deux"><div><h2>La formule est trop lourde, sauf quand elle est trop légère</h2>
+  <p>La formule des plaques minces dimensionne le flasque et oublie le tuyau. Sur 300 cahiers des charges, quand la pièce qu'elle choisit tient, elle pèse <b id="r1"></b> de trop en médiane.</p>
+  <p>Mais dans <b id="r2"></b> des cas, la pièce ne tient pas. Et chaque fois, c'est le tuyau qui dépasse la limite, juste à côté de la soudure. Les tuyaux à paroi fine sont les plus exposés.</p></div>
+  <img src="formule.png" alt="Taux d'utilisation réel des pièces choisies par la formule, selon l'épaisseur relative du tuyau"></section>
+ <section class="deux inv"><img src="apprentissage.png" alt="Erreur des trois modèles selon le nombre de calculs d'apprentissage"><div><h2>25 calculs bien posés valent mieux que 400 en vrac</h2>
+  <p>Même algorithme, mêmes données, trois façons de poser la question. En boîte noire, le modèle reçoit les dimensions et les charges, et doit tout deviner.</p>
+  <p>Avec la physique d'abord, il n'apprend que la forme des contraintes sous deux charges unitaires. L'addition des charges, l'effet d'échelle et les critères sont connus, donc calculés. Avec 25 calculs, il se trompe déjà moins que la boîte noire avec 400.</p></div></section>
+ <section><h2>Le modèle propose, le calcul vérifie</h2>
+  <p>Un optimiseur cherche la limite, et c'est justement là que la moindre erreur du modèle rend la pièce trop faible. Un seul calcul de contrôle suffit presque toujours à l'éviter. S'il refuse la pièce, l'écart constaté corrige le modèle et la recherche reprend.</p>
+  <div class="defile"><table><thead><tr><th>300 cahiers des charges</th><th>Pièces qui ne tiennent pas</th><th>Masse en trop, parmi celles qui tiennent</th><th>Pièce la plus légère trouvée</th><th>Calculs par étude</th></tr></thead><tbody id="tab"></tbody></table></div>
+  <p class="note">Médiane pour la masse. Le modèle a appris sur 50 calculs, celui de cette page sur 100. La référence calcule toutes les pièces fabricables de chaque cas.</p></section>
+ <section><h2>Ce que cette étude ne fait pas</h2>
+  <ul><li>Ce n'est pas une justification réglementaire. Les seuils suivent l'usage général des appareils à pression, pas une application du RCC-M.</li>
+  <li>La pièce et les charges ont une symétrie de révolution. L'effort tire dans un seul sens. Un moment de flexion ou un support partiel demandent un calcul en trois dimensions.</li>
+  <li>L'acier reste élastique, à température uniforme, sans fatigue ni séisme, et la soudure est supposée parfaite.</li>
+  <li>Les cahiers des charges sont tirés au hasard dans des plages plausibles. Aucune donnée industrielle n'a servi.</li></ul>
+  <p style="margin-top:22px">Tout le code, les tests et la comparaison avec les solutions exactes sont sur <a href="https://github.com/Abderrahmane-BOULAMI/au-juste-besoin">GitHub</a>. Abderrahmane Boulami, 2026.</p></section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script type="module">__JS__</script>
+</body>
+</html>

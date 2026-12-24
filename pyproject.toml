@@ -1,0 +1,26 @@
+[project]
+name = "juste-besoin"
+version = "1.0.0"
+description = "Dimensionner un flasque de tuyauterie avec des éléments finis, un modèle appris et une preuve"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Abderrahmane Boulami"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["juste_besoin"]
+
+[tool.ruff]
+line-length = 170
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+filterwarnings = ["ignore::sklearn.exceptions.ConvergenceWarning"]

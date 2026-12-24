@@ -1,0 +1,289 @@
+{
+ "apprentissage": {
+  "boîte noire": {
+   "25": {
+    "mediane": 0.45497366868353245,
+    "p95": 1.924744589649968
+   },
+   "50": {
+    "mediane": 0.3745766763291769,
+    "p95": 2.2517764459537384
+   },
+   "100": {
+    "mediane": 0.11741285852187056,
+    "p95": 0.40767446440845784
+   },
+   "200": {
+    "mediane": 0.10117572333695257,
+    "p95": 0.36830900817436923
+   },
+   "400": {
+    "mediane": 0.07570213550749544,
+    "p95": 0.2757781690576608
+   }
+  },
+  "sans dimension": {
+   "25": {
+    "mediane": 0.09763215786247686,
+    "p95": 0.35028004042498867
+   },
+   "50": {
+    "mediane": 0.06425579641378587,
+    "p95": 0.2603815791141168
+   },
+   "100": {
+    "mediane": 0.04377059075917328,
+    "p95": 0.13754528327834864
+   },
+   "200": {
+    "mediane": 0.026553784582564854,
+    "p95": 0.10141354084189623
+   },
+   "400": {
+    "mediane": 0.01829859902159431,
+    "p95": 0.0761470833271103
+   }
+  },
+  "physique d'abord": {
+   "25": {
+    "mediane": 0.01792595003342623,
+    "p95": 0.09956108127273561
+   },
+   "50": {
+    "mediane": 0.00793135142416207,
+    "p95": 0.047951315033363896
+   },
+   "100": {
+    "mediane": 0.0018505710212056714,
+    "p95": 0.01846701385783199
+   },
+   "200": {
+    "mediane": 0.0005428657352737898,
+    "p95": 0.008689938546678842
+   },
+   "400": {
+    "mediane": 0.00012070491563193064,
+    "p95": 0.0014527519072350427
+   }
+  }
+ },
+ "concours": {
+  "besoins": 300,
+  "avec_solution": 300,
+  "options_moyennes": 85.97,
+  "calculs_reference": 25791,
+  "formule": {
+   "cas": 300,
+   "sans_solution": 0,
+   "non_conformes": 0.17333333333333334,
+   "pire_taux": 1.508720978444664,
+   "surmasse_mediane": 0.15165746274937153,
+   "surmasse_conformes": 0.17033193806015945,
+   "surmasse_p95": 0.26543710058769404,
+   "optimum_exact": 0.023333333333333334,
+   "calculs_moyens": 0.0,
+   "calculs_max": 0
+  },
+  "25": {
+   "marge": 1.0742848176589233,
+   "seul": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.12333333333333334,
+    "pire_taux": 1.0741104434561362,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.029629862625083662,
+    "optimum_exact": 0.7,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "marge95": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9849702110886841,
+    "surmasse_mediane": 0.03652496346300094,
+    "surmasse_conformes": 0.03652496346300094,
+    "surmasse_p95": 0.1348068984592899,
+    "optimum_exact": 0.18666666666666668,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "preuve": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9999654504795527,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.03106194470427606,
+    "optimum_exact": 0.8166666666666667,
+    "calculs_moyens": 1.13,
+    "calculs_max": 3
+   }
+  },
+  "50": {
+   "marge": 1.0319265787791647,
+   "seul": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.09,
+    "pire_taux": 1.0754791216183457,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0017202180372220307,
+    "optimum_exact": 0.86,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "marge95": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0033333333333333335,
+    "pire_taux": 1.0027299938340681,
+    "surmasse_mediane": 0.005274458154875927,
+    "surmasse_conformes": 0.005307318491987623,
+    "surmasse_p95": 0.1006991752502473,
+    "optimum_exact": 0.44333333333333336,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "preuve": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9999654504795527,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.003528977254402014,
+    "optimum_exact": 0.94,
+    "calculs_moyens": 1.09,
+    "calculs_max": 2
+   }
+  },
+  "100": {
+   "marge": 1.0160704716256037,
+   "seul": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.01,
+    "pire_taux": 1.006319752378774,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 0.9633333333333334,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "marge95": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9982087001572197,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.08324858361821866,
+    "optimum_exact": 0.6566666666666666,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "preuve": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9998254951554231,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 0.9733333333333334,
+    "calculs_moyens": 1.01,
+    "calculs_max": 2
+   }
+  },
+  "200": {
+   "marge": 1.0030071471175517,
+   "seul": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.01,
+    "pire_taux": 1.0041630864358517,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 0.9766666666666667,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "marge95": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9978434514706912,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.003528977254402014,
+    "optimum_exact": 0.9466666666666667,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "preuve": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9998254951554231,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 0.9866666666666667,
+    "calculs_moyens": 1.01,
+    "calculs_max": 2
+   }
+  },
+  "400": {
+   "marge": 1.0007565778455687,
+   "seul": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0033333333333333335,
+    "pire_taux": 1.0000895887928967,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 0.9966666666666667,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "marge95": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9990084021539614,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 0.9866666666666667,
+    "calculs_moyens": 0.0,
+    "calculs_max": 0
+   },
+   "preuve": {
+    "cas": 300,
+    "sans_solution": 0,
+    "non_conformes": 0.0,
+    "pire_taux": 0.9999654504795527,
+    "surmasse_mediane": 0.0,
+    "surmasse_conformes": 0.0,
+    "surmasse_p95": 0.0,
+    "optimum_exact": 1.0,
+    "calculs_moyens": 1.0033333333333334,
+    "calculs_max": 2
+   }
+  },
+  "critere_dimensionnant": {
+   "cisaillement du flasque": 0,
+   "flexion du flasque": 212,
+   "membrane du tuyau": 0,
+   "flexion du tuyau": 88
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"name":"au-juste-besoin-web","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test calcul.test.mjs"},"dependencies":{"@fontsource/archivo":"^5.2.8","@fontsource/archivo-narrow":"^5.2.8","esbuild":"0.25.9","three":"0.180.0"}}
